@@ -1,0 +1,334 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Privacy Observatory — dark navy/slate theme with data-viz accents */
+    --background: 220 20% 97%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 9% 46%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 220 14% 96%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 217 91% 60%;
+    --radius: 0.5rem;
+
+    /* Tier colors */
+    --tier1: 142 76% 36%;
+    --tier2: 217 91% 60%;
+    --tier3: 38 92% 50%;
+    --tier4: 0 84% 60%;
+
+    /* Custom */
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 213 31% 91%;
+    --card: 222 47% 8%;
+    --card-foreground: 213 31% 91%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 213 31% 91%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 6%;
+    --secondary: 223 47% 11%;
+    --secondary-foreground: 215 20% 65%;
+    --muted: 223 47% 11%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 216 34% 17%;
+    --accent-foreground: 213 31% 91%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 213 31% 91%;
+    --border: 216 34% 17%;
+    --input: 216 34% 17%;
+    --ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  img { display: block; max-width: 100%; }
+  button { cursor: pointer; }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground)); }
+
+/* Screenshot preview */
+.screenshot-img {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid hsl(var(--border));
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+.screenshot-img:hover { transform: scale(1.02); }
+
+/* Tier badge */
+.tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Animated stat counter */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.stat-animate { animation: countUp 0.5s ease forwards; }
+
+/* Card hover */
+.chain-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.chain-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -4px rgba(0,0,0,0.12);
+}
+
+/* Tab active underline */
+.geo-tab-active {
+  border-bottom: 2px solid hsl(var(--primary));
+  color: hsl(var(--primary));
+}
+
+/* Sticky header */
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Modal overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-content {
+  background: hsl(var(--card));
+  border-radius: 12px;
+  max-width: 1100px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 60px -10px rgba(0,0,0,0.4);
+}
+
+/* Grid responsive */
+.chains-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .chains-grid { grid-template-columns: 1fr; }
+}
+
+/* Comparison view */
+.comparison-col {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Highlight search */
+.highlight-match {
+  background: hsl(var(--primary) / 0.2);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: hsl(var(--border));
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+/* Educational callout */
+.edu-callout {
+  background: hsl(var(--primary) / 0.06);
+  border-left: 3px solid hsl(var(--primary));
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+}
+
+.edu-callout.warning {
+  background: hsl(var(--tier3) / 0.08);
+  border-left-color: hsl(var(--tier3));
+}
+
+.edu-callout.success {
+  background: hsl(var(--tier1) / 0.08);
+  border-left-color: hsl(var(--tier1));
+}
+
+.edu-callout.danger {
+  background: hsl(var(--tier4) / 0.08);
+  border-left-color: hsl(var(--tier4));
+}
+
+/* Sidebar nav */
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+  transition: all 0.15s ease;
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+}
+.sidebar-item:hover {
+  background: hsl(var(--accent));
+  color: hsl(var(--foreground));
+}
+.sidebar-item.active {
+  background: hsl(var(--primary) / 0.1);
+  color: hsl(var(--primary));
+  font-weight: 500;
+}
+
+/* Table styles */
+.data-table {
+  width: 100%;
+  font-size: 0.8rem;
+  border-collapse: collapse;
+}
+.data-table th {
+  padding: 8px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: hsl(var(--muted-foreground));
+  border-bottom: 1px solid hsl(var(--border));
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid hsl(var(--border) / 0.5);
+  vertical-align: middle;
+}
+.data-table tr:hover td {
+  background: hsl(var(--accent) / 0.5);
+}
+
+/* Pill filters */
+.filter-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1px solid hsl(var(--border));
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.filter-pill:hover {
+  border-color: hsl(var(--primary));
+  color: hsl(var(--primary));
+}
+.filter-pill.active {
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+  color: white;
+}
+
+/* CMP vendor chip */
+.cmp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.cmp-onetrust { background: #FF8300; color: white; }
+.cmp-trustarc { background: #0073BB; color: white; }
+.cmp-cookiebot { background: #1E85BE; color: white; }
+.cmp-cookieyes { background: #14A96F; color: white; }
+.cmp-osano { background: #7C3AED; color: white; }
+.cmp-ketch { background: #0EA5E9; color: white; }
+.cmp-transcend { background: #6366F1; color: white; }
+.cmp-bigid { background: #EC4899; color: white; }
+.cmp-truyo { background: #10B981; color: white; }
+.cmp-complianz { background: #F97316; color: white; }
+.cmp-termly { background: #8B5CF6; color: white; }
+.cmp-clarip { background: #EF4444; color: white; }
+.cmp-silktide { background: #0891B2; color: white; }
+.cmp-custom { background: hsl(var(--accent)); color: hsl(var(--foreground)); border: 1px solid hsl(var(--border)); }
+.cmp-none { background: hsl(var(--muted)); color: hsl(var(--muted-foreground)); }
+
+/* Status dot */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.dot-green { background: #22c55e; }
+.dot-blue { background: #3b82f6; }
+.dot-yellow { background: #f59e0b; }
+.dot-red { background: #ef4444; }
+.dot-gray { background: #9ca3af; }

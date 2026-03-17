@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Drizzle migrations (not needed for this static app)
+drizzle/
+
+# Keep dist/public (screenshots + built app needed for Railway)
+# dist/index.cjs is the compiled server — also keep
